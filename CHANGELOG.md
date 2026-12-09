@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-09
+
+### Changed
+
+- The extension metadata names Lufox Digital GmbH, the new name of
+  Netresearch DTT GmbH: `ext_emconf.php` names the author `Lufox` and
+  the company `Lufox Digital GmbH`. `composer.json` lists no authors;
+  its `support` links point to the repository's new location,
+  https://github.com/lufox-digital/t3x-nr-bug-reporter. The package name
+  `netresearch/nr-bug-reporter`, the PHP namespace and the extension key
+  `nr_bug_reporter` are unchanged.
+- CI runs the unit tests on PHP 8.6 as well, and the README lists PHP 8.2
+  to 8.6. The `php` constraint in `composer.json` (`^8.2`) already
+  allowed PHP 8.6.
+
 ## [0.1.2] - 2026-10-31
 
 ### Fixed
@@ -60,7 +75,8 @@ or end-to-end tests yet.
   the exception handler class before `ext_localconf.php` runs; the README
   shows the setting.
 
-[Unreleased]: https://github.com/netresearch/t3x-nr-bug-reporter/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/lufox-digital/t3x-nr-bug-reporter/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/lufox-digital/t3x-nr-bug-reporter/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/netresearch/t3x-nr-bug-reporter/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/netresearch/t3x-nr-bug-reporter/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/netresearch/t3x-nr-bug-reporter/releases/tag/v0.1.0
