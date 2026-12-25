@@ -14,7 +14,8 @@ Thin callers of the shared netresearch reusable workflows. All real CI logic (ch
 | File | Purpose |
 |------|---------|
 | `ci.yml` | Calls `typo3-ci-workflows/ci.yml@main`: PHP `8.2–8.6` × TYPO3 `^13.4`/`^14.3`; `run-cgl`/`run-phpstan`/`run-rector` disabled (no such setup in this repo); unit tests via `vendor/bin/phpunit` |
-| `checks.yml` | Security/quality jobs (security, betterleaks, zizmor, fuzz, license-check, codeql, scorecard, dependency-review, pr-quality) + the `All security checks` gate. **Byte-identical and drift-enforced across every t3x repo** — only `ci.yml` and `release.yml` carry extension-specific settings |
+| `checks.yml` | Security/quality jobs (security, betterleaks, zizmor, php-checks, codeql, scorecard, dependency-review) + the `All security checks` gate. **Byte-identical and drift-enforced across every t3x repo** — only `ci.yml` and `release.yml` carry extension-specific settings |
+| `pr-quality.yml` | PR size check and auto-approval via the shared `pr-quality` reusable in `lufox-digital/.github`; not part of the `All security checks` gate |
 | `harness-verify.yml` | Agent-harness consistency check (`scripts/verify-harness.sh`) via the shared `script-check` reusable |
 | `release.yml` | On a pushed `v*` tag, calls `typo3-ci-workflows/release-typo3-extension.yml@main` (extension-specific inputs live HERE) |
 | `ter-publish.yml` | Manual `workflow_dispatch`: uploads the version `ext_emconf.php` declares to TER via `typo3-ci-workflows/publish-to-ter.yml@main` |
@@ -23,7 +24,7 @@ Thin callers of the shared netresearch reusable workflows. All real CI logic (ch
 <!-- AGENTS-GENERATED:END filemap -->
 
 ## Workflow files
-- 9 workflows, all `uses:`-only thin callers — no inline `run:` steps except the gate job and the `supersede` job inside `checks.yml` (`supersede` cancels the Checks runs of earlier head commits of a pull request and is intentionally not in `gate.needs`)
+- 10 workflows, all `uses:`-only thin callers — no inline `run:` steps except the gate job and the `supersede` job inside `checks.yml` (`supersede` cancels the Checks runs of earlier head commits of a pull request and is intentionally not in `gate.needs`)
 
 <!-- AGENTS-GENERATED:START structure -->
 ## Directory structure
@@ -32,6 +33,7 @@ Thin callers of the shared netresearch reusable workflows. All real CI logic (ch
   workflows/
     ci.yml              → build/test matrix (extension-specific inputs live HERE)
     checks.yml          → security jobs + "All security checks" gate (drift-enforced, do not customize)
+    pr-quality.yml      → PR size check and auto-approval
     harness-verify.yml  → AGENTS.md/docs consistency check
     release.yml         → tag release (extension-specific inputs live HERE)
     ter-publish.yml     → manual TER upload
