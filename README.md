@@ -173,12 +173,15 @@ This extension follows the organisation-wide Lufox policies:
 Checks that run on every pull request in this repository:
 
 - `.github/workflows/checks.yml`: Composer Audit (fails on any advisory for an installed package) and
-  Opengrep SAST, both through `security.yml` of `netresearch/typo3-ci-workflows`
+  PHP licence check (fails when a Composer dependency
+  declares `SSPL`, `BSL` or `BUSL`, or an `SSPL-` or `BUSL-` identifier of any version, such as `SSPL-1.0` or `BUSL-1.1`; `BSL-1.0` passes), both through `php-checks.yml` of `netresearch/typo3-ci-workflows`;
+  Opengrep SAST through `security.yml` of the same repository
   (which Opengrep findings block a pull request is set by the organisation's [static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)); Dependency Review (fails on added dependencies with a vulnerability of
-  severity high or higher); PHP licence check (`license-check.yml`, fails when a Composer dependency
-  declares `SSPL`, `BSL` or `BUSL`, or an `SSPL-` or `BUSL-` identifier of any version, such as `SSPL-1.0` or `BUSL-1.1`; `BSL-1.0` passes); CodeQL for the workflow files and `Resources/Public/JavaScript/` (it has no PHP
-  analyser); Betterleaks secret scanning; zizmor for the workflow files. The `fuzz` job is called but runs
-  nothing here, as the repository has no fuzz or mutation tests.
+  severity high or higher); CodeQL for the workflow files and `Resources/Public/JavaScript/` (it has no PHP
+  analyser); Betterleaks secret scanning; zizmor for the workflow files. The `php-checks` job runs
+  no fuzz tests here, as the repository has no fuzz or mutation tests.
+- `.github/workflows/pr-quality.yml`: reports the size of a non-draft pull request and, depending on the
+  author's role in the repository, approves it.
 - `.github/workflows/ci.yml`: PHP lint of every PHP file and the unit tests, for PHP 8.2 to 8.6 and
   TYPO3 13.4 and 14.3. Code style, PHPStan, Rector and functional tests are switched off, as the repository
   has no configuration for them.
